@@ -13,7 +13,8 @@ let db = load();
 function save(){ fs.writeFileSync(DATA, JSON.stringify(db,null,2)); }
 app.use(express.json());
 app.use(session({secret:process.env.SESSION_SECRET || 'change-this-hpl-session-secret',resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:8*60*60*1000}}));
-app.use(express.static(path.join(__dirname,'public')));
+app.use(express.static(__dirname));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 const admin=(req,res,next)=>req.session.admin?next():res.status(401).json({error:'Admin login required'});
 app.get('/api/state',(req,res)=>res.json({tournament:db.tournament,teams:db.teams,players:db.players,matches:db.matches,admin:!!req.session.admin}));
 app.post('/api/login',(req,res)=>{const {username,password}=req.body||{}; if(username===ADMIN_USER&&password===ADMIN_PASS){req.session.admin=true;return res.json({ok:true});} res.status(401).json({error:'Invalid username or password'});});
