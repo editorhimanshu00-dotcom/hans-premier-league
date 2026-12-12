@@ -12,7 +12,16 @@ function load(){ try { return JSON.parse(fs.readFileSync(DATA,'utf8')); } catch 
 let db = load();
 function save(){ fs.writeFileSync(DATA, JSON.stringify(db,null,2)); }
 app.use(express.json());
-app.use(session({secret:process.env.SESSION_SECRET || 'change-this-hpl-session-secret',resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:8*60*60*1000}}));
+app.set('trust proxy', 1);
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'change-this-hpl-session-secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: 'auto',
+    maxAge: 8 * 60 * 60 * 1000}}));
 app.use(express.static(__dirname));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 const admin=(req,res,next)=>req.session.admin?next():res.status(401).json({error:'Admin login required'});
