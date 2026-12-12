@@ -1,0 +1,9 @@
+{
+  "appId": "in.hanspremierleague.app",
+  "appName": "HANS PREMIER LEAGUE",
+  "webDir": "public",
+  "server": {
+    "url": "https://YOUR-HPL-DOMAIN.example",
+    "cleartext": false
+  }
+}
